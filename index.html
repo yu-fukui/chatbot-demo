@@ -26,6 +26,7 @@ dd{margin:0}
 @media (max-width:520px){dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:6px}}
 .arrow{color:var(--main);font-weight:700}
 footer{color:var(--muted);font-size:.8rem;text-align:center;padding:0 16px 32px}
+@media (max-width:480px){footer{padding-bottom:96px}}
 </style>
 </head>
 <body>
@@ -67,11 +68,11 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:0 16px 32px}
 <ul>
 <li>答えは、架空の募集要項と取り扱いの資料だけをもとにしています。</li>
 <li>デモのため、1日に使える回数に上限があります。上限を超えると、よくある質問から近い答えを選ぶ形に切り替わります。</li>
-<li>デモで入力した質問は保存しません。個人情報は入力しないでください。</li>
+<li>入力した質問は、答えを作るために AI のサービス（Anthropic の Claude）へ送られます。このデモの側では、質問と答えを記録に残していません（使った回数だけを数えています）。個人情報は入力しないでください。</li>
 </ul>
 </div>
 </main>
-<footer>デモ用のページです。掲載している自治体名・制度名・金額・日付はすべて架空です。</footer>
+<footer>YU Lab のデモです。掲載している自治体名・制度名・金額・日付はすべて架空で、実在の事務局のデータは使っていません。</footer>
 <script src="w.js" data-id="demo" async></script>
 </body>
 </html>

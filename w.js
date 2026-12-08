@@ -50,7 +50,8 @@
 .btn .ch{width:52px;height:52px}
 .btn .tx{display:flex;flex-direction:column;align-items:center;line-height:1.12}
 .btn:hover{padding-right:18px}
-@media (max-width:480px){.btn{font-size:16px;padding:14px 10px 16px;gap:8px}.btn .ch{width:42px;height:42px}}
+/* スマホでは本文に重ならないよう、右下の小さな丸いボタンにする（文字は読み上げ用の名前だけ） */
+@media (max-width:480px){.btn{top:auto;bottom:16px;right:12px;transform:none;width:60px;height:60px;padding:0;border-radius:50%;justify-content:center;gap:0;box-shadow:0 4px 16px #0004}.btn:hover{padding-right:0}.btn .ch{width:42px;height:42px}.btn .tx{display:none}}
 /* キャラクターの動き：ふだんはふわふわ＋まばたき、考え中はアンテナが光って目がきょろきょろ */
 .ch{overflow:visible;animation:bob 2.8s ease-in-out infinite}
 .ch .face{fill:var(--c)}
@@ -176,13 +177,24 @@ form button.mic.on{background:#d9473a;border-color:#d9473a;color:#fff;animation:
         body: JSON.stringify({ bot: id, session, messages: history.slice(-12) }) });
       const j = await res.json().catch(() => ({}));
       wait.remove();
-      if (!res.ok || !j.answer) { local(q); return; }
+      if (!res.ok || !j.answer) { notice(res.status === 429 && j.error === "limit" ? "limit" : "down"); local(q); return; }
+      lastNotice = "";
       history.push({ role: "assistant", content: j.answer });
       say(j.answer, "bot", j.src);
       // 聞き返しのときは、答えやすいよう選択肢をボタンで出す
       chips((Array.isArray(j.choices) ? j.choices : []).filter((c) => typeof c === "string" && c).slice(0, 4).map((c) => c.slice(0, 40)));
       if (j.handoff) contact();
-    } catch { wait.remove(); local(q); }
+    } catch { wait.remove(); notice("down"); local(q); }
+  }
+  // AI の答えが使えないときは、よくある質問から答えていることを知らせる（同じ知らせは続けて出さない）
+  let lastNotice = "";
+  function notice(kind) {
+    if (lastNotice === kind) return;
+    lastNotice = kind;
+    log.append(el("div", "note", kind === "limit"
+      ? "今日は AI の答えを使える回数の上限に達したため、よくある質問から答えています。"
+      : "今は AI の答えが使えないため、よくある質問から答えています。"));
+    scroll();
   }
 
   async function ask(q) {
