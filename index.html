@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI問い合わせチャット デモ</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#f5f7f7;--surface:#fff;--ink:#1f2328;--muted:#5f6670;--line:#e1e6e5;--main:#0f766e;--warn-bg:#fff7e0;--warn-line:#f0c24b;--warn-ink:#6b4e00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141817;--surface:#1b2120;--ink:#e8eceb;--muted:#a3abaa;--line:#2e3635;--main:#4fc3b4;--warn-bg:#2f2810;--warn-line:#8a6d1c;--warn-ink:#f3d98a}}
+:root[data-theme="dark"]{--bg:#141817;--surface:#1b2120;--ink:#e8eceb;--muted:#a3abaa;--line:#2e3635;--main:#4fc3b4;--warn-bg:#2f2810;--warn-line:#8a6d1c;--warn-ink:#f3d98a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.8}
+.demo-bar{position:sticky;top:0;z-index:10;background:var(--warn-bg);border-bottom:2px solid var(--warn-line);color:var(--warn-ink);font-weight:700;text-align:center;padding:8px 16px;font-size:.92rem}
+main{max-width:760px;margin:0 auto;padding:28px 16px 120px}
+h1{font-size:1.5rem;margin:0 0 6px;line-height:1.5}
+h2{font-size:1.05rem;margin:28px 0 8px}
+.lead{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card p{margin:4px 0}
+pre{margin:0;white-space:pre-wrap;word-break:break-all;font-size:.85rem;background:var(--bg);border-radius:10px;padding:12px}
+ol,ul{padding-left:1.3em;margin:6px 0}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0}
+dt{color:var(--muted)}
+dd{margin:0}
+@media (max-width:520px){dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:6px}}
+.arrow{color:var(--main);font-weight:700}
+footer{color:var(--muted);font-size:.8rem;text-align:center;padding:0 16px 32px}
+</style>
+</head>
+<body>
+<div class="demo-bar">これはデモです。「ひかり野市」も「デジタル化応援補助金」も架空のもので、実在の制度ではありません。</div>
+<main>
+<h1>AI問い合わせチャットのデモ</h1>
+<p class="lead">画面の右端にある「AIに質問する」を押して、架空の補助金について質問してみてください。募集要項をもとに、AI が会話しながら答えます。</p>
+
+<h2>デモの設定（架空）</h2>
+<div class="card">
+<dl>
+<dt>制度</dt><dd>ひかり野市 デジタル化応援補助金（デモ）</dd>
+<dt>補助率・上限</dt><dd>1/2以内（小規模事業者は2/3以内）、上限50万円</dd>
+<dt>募集期間</dt><dd>令和９年４月１日〜６月３０日</dd>
+<dt>対象</dt><dd>市内に事業所がある中小企業・個人事業主</dd>
+</dl>
+</div>
+
+<h2>試してほしい質問</h2>
+<div class="card">
+<ol>
+<li>締め切りはいつ？</li>
+<li>パソコンも対象？</li>
+<li>美容室でレジを新しくしたい</li>
+<li>年払いのソフトは何年分まで？</li>
+<li>小規模事業者で90万円の予約システムを入れたらいくら？</li>
+<li>今日の天気は？ <span class="arrow">→ 資料にない話題には答えない</span></li>
+</ol>
+</div>
+
+<h2>あなたのサイトに置くときは</h2>
+<div class="card">
+<p>サイトに次の1行を貼るだけで動きます（デモの場合の例）。答えの中身は、制度の資料やよくある質問を差しかえて作ります。</p>
+<pre>&lt;script src="https://yu-fukui.github.io/chatbot-demo/w.js" data-id="demo" async&gt;&lt;/script&gt;</pre>
+</div>
+
+<h2>このデモについて</h2>
+<div class="card">
+<ul>
+<li>答えは、架空の募集要項と取り扱いの資料だけをもとにしています。</li>
+<li>デモのため、1日に使える回数に上限があります。上限を超えると、よくある質問から近い答えを選ぶ形に切り替わります。</li>
+<li>デモで入力した質問は保存しません。個人情報は入力しないでください。</li>
+</ul>
+</div>
+</main>
+<footer>デモ用のページです。掲載している自治体名・制度名・金額・日付はすべて架空です。</footer>
+<script src="w.js" data-id="demo" async></script>
+</body>
+</html>
