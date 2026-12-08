@@ -13,5 +13,8 @@
 - `admin/`：管理者ページ。PDF・Word・テキスト・Excel をブラウザの中で文章にして、Supabase に保存する
 - `supabase/functions/chat-demo/`：AI で答える Edge Function（質問の中身は記録しない。1日の回数と連打に上限）
 - `supabase/migrations/`：使う表（回数・資料・管理者）
+- `scripts/set-project.sh`：つなぐ Supabase のプロジェクトをページに入れる
 
 API キーはページにもこのリポジトリにも置かない（Supabase の Secrets に入れる）。
+
+Supabase のプロジェクトにつなぐ手順は [SETUP.md](SETUP.md)。

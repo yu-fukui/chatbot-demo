@@ -1,5 +1,5 @@
 -- お問い合わせチャット・公開デモ版：1日の利用回数（使いすぎを防ぐため）
--- 「見積・売上管理（デモ）」のプロジェクトに同居させるので、表と関数の名前は demo_chat_ で始める
+-- 表と関数の名前は demo_chat_ で始める（ほかの用途と同じプロジェクトに置いても混ざらないように）
 create table if not exists public.demo_chat_usage (
   bot   text not null,
   day   date not null,            -- 日本時間の日付

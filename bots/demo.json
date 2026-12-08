@@ -6,7 +6,7 @@
   "allowed_origins": [
     "https://yu-fukui.github.io"
   ],
-  "api": "https://eufegofroepklufxidoe.supabase.co/functions/v1/chat-demo",
+  "api": "https://__PROJECT_REF__.supabase.co/functions/v1/chat-demo",
   "knowledge": [
     "demo.youkou.txt",
     "demo.toriatsukai.txt"
