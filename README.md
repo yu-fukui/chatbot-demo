@@ -1,20 +1,16 @@
-# お問い合わせチャットボット（公開デモ）
+# お問い合わせチャットのデモ（YU Lab）
 
-架空の制度「ひかり野市 デジタル化応援補助金（デモ）」で、お問い合わせチャットボットの動きを試せるデモです。実在の制度・自治体ではありません。
+会社やお店のサイトに置く、質問に答えるチャットのデモです。会社名、市の名前、制度、金額はすべて架空です。
 
-- デモ：https://yu-fukui.github.io/chatbot-demo/
-- 管理者ページ（資料・FAQ の入れ替え）：https://yu-fukui.github.io/chatbot-demo/admin/
+- お店の見本（架空のリフォーム会社）：https://yu-fukui.github.io/chatbot-demo/
+- 補助金の窓口の見本（架空の補助金）：https://yu-fukui.github.io/chatbot-demo/hojokin/
+- 補助金の見本の管理者ページ（資料・FAQ の入れ替え）：https://yu-fukui.github.io/chatbot-demo/admin/
 
 ## つくり
 
-- `w.js`：ページに1行で埋め込む小窓
-- `bots/demo.json`：設定と FAQ（AI につながらないときの答え）
-- `bots/demo.*.txt`：架空の募集要項・取り扱い（管理者ページで上げた版があれば、そちらを使う）
-- `admin/`：管理者ページ。PDF・Word・テキスト・Excel をブラウザの中で文章にして、Supabase に保存する
-- `supabase/functions/chat-demo/`：AI で答える Edge Function（質問の中身は記録しない。1日の回数と連打に上限）
-- `supabase/migrations/`：使う表（回数・資料・管理者）
-- `scripts/set-project.sh`：つなぐ Supabase のプロジェクトをページに入れる
+- `index.html`、`w.js`、`bots/reform.json`：お店の見本
+- `hojokin/`、`hojokin-w.js`、`bots/demo.*`、`admin/`、`supabase/`：補助金の窓口の見本。つなぐ手順は [SETUP.md](SETUP.md)
 
-API キーはページにもこのリポジトリにも置かない（Supabase の Secrets に入れる）。
+質問の文は保存しません。API キーは、ページにもこのリポジトリにも置いていません（Supabase の Secrets に入れています）。
 
-Supabase のプロジェクトにつなぐ手順は [SETUP.md](SETUP.md)。
+ファイルの著作権は YU Lab にあります。持ち出して使うことや、配ることはしないでください。
