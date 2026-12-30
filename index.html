@@ -3,76 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI問い合わせチャット デモ</title>
+<title>質問に答えるチャットのデモ｜YU Lab</title>
 <meta name="robots" content="noindex">
 <style>
-:root{--bg:#f5f7f7;--surface:#fff;--ink:#1f2328;--muted:#5f6670;--line:#e1e6e5;--main:#0f766e;--warn-bg:#fff7e0;--warn-line:#f0c24b;--warn-ink:#6b4e00}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141817;--surface:#1b2120;--ink:#e8eceb;--muted:#a3abaa;--line:#2e3635;--main:#4fc3b4;--warn-bg:#2f2810;--warn-line:#8a6d1c;--warn-ink:#f3d98a}}
-:root[data-theme="dark"]{--bg:#141817;--surface:#1b2120;--ink:#e8eceb;--muted:#a3abaa;--line:#2e3635;--main:#4fc3b4;--warn-bg:#2f2810;--warn-line:#8a6d1c;--warn-ink:#f3d98a}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.8}
-.demo-bar{position:sticky;top:0;z-index:10;background:var(--warn-bg);border-bottom:2px solid var(--warn-line);color:var(--warn-ink);font-weight:700;text-align:center;padding:8px 16px;font-size:.92rem}
-main{max-width:760px;margin:0 auto;padding:28px 16px 120px}
-h1{font-size:1.5rem;margin:0 0 6px;line-height:1.5}
-h2{font-size:1.05rem;margin:28px 0 8px}
-.lead{color:var(--muted)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.card p{margin:4px 0}
-pre{margin:0;white-space:pre-wrap;word-break:break-all;font-size:.85rem;background:var(--bg);border-radius:10px;padding:12px}
-ol,ul{padding-left:1.3em;margin:6px 0}
-dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0}
-dt{color:var(--muted)}
-dd{margin:0}
-@media (max-width:520px){dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:6px}}
-.arrow{color:var(--main);font-weight:700}
-footer{color:var(--muted);font-size:.8rem;text-align:center;padding:0 16px 32px}
-@media (max-width:480px){footer{padding-bottom:96px}}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12100e);--ink:light-dark(#241f1a,#f1ebe3);--mut:light-dark(#675d52,#b5aa9d);--line:light-dark(#e4dccf,#3a332b);--wood:light-dark(#f3e6d2,#2b231a);--main:light-dark(#0f766e,#4fc3b4);--mainink:light-dark(#fff,#08201d);--bar:light-dark(#1f2a29,#050807);--red:light-dark(#b5482f,#ef9a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.bar{position:sticky;top:0;z-index:20;background:var(--bar);color:#f4f7f6;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:8px 16px;font-size:14px}
+.bar div{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.bar a{display:inline-flex;align-items:center;min-height:40px;color:inherit;text-underline-offset:4px}
+.bar button{min-height:40px;border:1.5px solid #ffffff55;background:none;color:inherit;border-radius:8px;padding:4px 14px;font:inherit;cursor:pointer}
+.bar button[aria-pressed=true]{background:#fff;color:#1f2a29;border-color:#fff;font-weight:700}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+.shop{display:flex;align-items:center;gap:10px;padding-block:14px;font-weight:700}
+.shop small{font-weight:400;color:var(--mut)}
+.hero{background:var(--wood);overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end;padding-top:36px}
+h1{font-size:clamp(28px,4.6vw,44px);line-height:1.3;margin:0 0 12px;text-wrap:balance}
+.hero p{margin:0 0 32px;max-width:32em}
+.hero svg{width:100%;height:auto;display:block}
+h2{font-size:24px;margin:44px 0 12px;line-height:1.4}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}td.n{text-align:right;font-weight:700;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border-top:3px solid var(--main);padding:0;list-style:none}.steps li{padding:12px 12px 12px 0}
+.steps b{display:block}
+.try,.about{padding-left:1.4em;max-width:44em}.try li,.about li{margin:0 0 10px}.try b{display:block}
+section{padding-bottom:70px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-block:2px solid var(--ink);margin:18px 0}
+.big div{padding:14px 10px 14px 0}.big b{display:block;font-size:34px;line-height:1.2;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:8px}.bars div{display:grid;grid-template-columns:8em 1fr 3.5em;gap:10px;align-items:center}.bars i{display:block;height:18px;background:var(--main);border-radius:0 4px 4px 0}
+.bars span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.mail{white-space:pre-wrap;border:1px solid var(--line);border-radius:10px;padding:18px;max-width:720px;overflow-wrap:anywhere}
+.tag{display:inline-block;background:var(--wood);border-radius:6px;padding:2px 10px;font-size:14px}
+.sw{display:flex;flex-wrap:wrap;gap:8px}.sw button{min-height:44px;border:1.5px solid var(--main);color:var(--main);background:none;border-radius:8px;padding:4px 16px;font:inherit;cursor:pointer}.sw button[aria-pressed=true]{background:var(--main);color:var(--mainink)}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:20px 0 120px}
+[hidden]{display:none!important}
+@media(max-width:640px){.hero .w{grid-template-columns:minmax(0,1fr)}.bars div{grid-template-columns:6em 1fr 3em}}
 </style>
 </head>
 <body>
-<div class="demo-bar">これはデモです。「ひかり野市」も「デジタル化応援補助金」も架空のもので、実在の制度ではありません。</div>
+<nav class="bar" aria-label="試す画面の切り替え">
+<div><span>お客さまの画面</span><button data-v="top">トップ</button><button data-v="ryokin">料金</button><button data-v="saiyo">採用</button></div>
+<div><span>会社の画面</span><button data-v="mail">届いた相談</button><button data-v="report">月の報告</button></div>
+<div><a href="hojokin/">補助金の窓口の見本</a></div>
+</nav>
+<div id="shop" class="w shop"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 15 15 4l12 11v11H3z" fill="var(--main)"/><path d="M12 26v-8h6v8z" fill="var(--bg)"/></svg><span>ひかり野リフォーム工房 <small>架空の会社の見本です</small></span></div>
 <main>
-<h1>AI問い合わせチャットのデモ</h1>
-<p class="lead">画面の右端にある「AIに質問する」を押して、架空の補助金について質問してみてください。募集要項をもとに、AI が会話しながら答えます。</p>
-
-<h2>デモの設定（架空）</h2>
-<div class="card">
-<dl>
-<dt>制度</dt><dd>ひかり野市 デジタル化応援補助金（デモ）</dd>
-<dt>補助率・上限</dt><dd>1/2以内（小規模事業者は2/3以内）、上限50万円</dd>
-<dt>募集期間</dt><dd>令和９年４月１日〜６月３０日</dd>
-<dt>対象</dt><dd>市内に事業所がある中小企業・個人事業主</dd>
-</dl>
-</div>
-
-<h2>試してほしい質問</h2>
-<div class="card">
-<ol>
-<li>締め切りはいつ？</li>
-<li>パソコンも対象？</li>
-<li>美容室でレジを新しくしたい</li>
-<li>年払いのソフトは何年分まで？</li>
-<li>小規模事業者で90万円の予約システムを入れたらいくら？</li>
-<li>今日の天気は？ <span class="arrow">→ 資料にない話題には答えない</span></li>
+<section data-p="top"><div class="hero"><div class="w"><div><h1>住みながら直す。小さな修理から、お風呂の入れ替えまで。</h1><p>ひかり野市と、となりの2市で工事をしています。見積もりは無料です。右下のボタンから、料金や日数を聞けます。</p></div>
+<svg viewBox="0 0 420 250" role="img" aria-label="足場をかけて外壁を塗っている家の絵"><rect y="232" width="420" height="18" fill="#c9a87a"/><path d="M96 112 214 34l118 78v120H96z" fill="#fff8ec"/><path d="M96 112h118v120H96z" fill="#e2efe9"/><path d="m80 120 134-90 134 90" fill="none" stroke="#7a4a2b" stroke-width="14" stroke-linejoin="round"/><path d="M236 232v-64h44v64z" fill="#7a4a2b"/><circle cx="272" cy="201" r="3" fill="#f3e6d2"/><path d="M122 140h50v40h-50z" fill="#8fc7d8" stroke="#7a4a2b" stroke-width="5"/><path d="M147 140v40M122 160h50" stroke="#7a4a2b" stroke-width="3"/><path d="M60 232V96M112 232V96M52 150h70M52 200h70" stroke="#8a8f8e" stroke-width="5"/><circle cx="86" cy="106" r="10" fill="#f0c29a"/><path d="M76 104q10-16 20 0z" fill="#0f766e"/><path d="M76 118h20v30H76z" fill="#0f766e"/><path d="m94 124 24-14" stroke="#f0c29a" stroke-width="6" stroke-linecap="round"/><path d="m116 102 10 14" stroke="#b5482f" stroke-width="8"/></svg></div></div>
+<div class="w"><h2>ご依頼から引き渡しまで</h2><ol class="steps"><li><b>相談</b>電話かチャットで</li><li><b>現地の確認</b>無料</li><li><b>見積もり</b>約1週間で。無料</li><li><b>契約と工事</b>住んだままで進めます</li><li><b>引き渡し</b>工事の保証は2年</li></ol>
+<h2>このデモで試せること</h2>
+<ol class="try">
+<li><b>質問のボタンを押す</b>会社が決めた答えが、そのまま出ます。AI は使いません</li>
+<li><b>文字で聞く</b>「8畳の壁紙はいくら」「畳も替えられる？」など。AI が資料を読んで答えます。資料にないことは、担当者を案内します</li>
+<li><b>「料金」と「採用」に切り替える</b>最初の言葉と質問が、ページに合わせて変わります。少し待つと、声もかけます</li>
+<li><b>担当者に相談する</b>送ったあとで「届いた相談」を開くと、会社に届く文が見られます</li>
 </ol>
-</div>
-
-<h2>あなたのサイトに置くときは</h2>
-<div class="card">
-<p>サイトに次の1行を貼るだけで動きます（デモの場合の例）。答えの中身は、制度の資料やよくある質問を差しかえて作ります。</p>
-<pre>&lt;script src="https://yu-fukui.github.io/chatbot-demo/w.js" data-id="demo" async&gt;&lt;/script&gt;</pre>
-</div>
-
 <h2>このデモについて</h2>
-<div class="card">
-<ul>
-<li>答えは、架空の募集要項と取り扱いの資料だけをもとにしています。</li>
-<li>デモのため、1日に使える回数に上限があります。上限を超えると、よくある質問から近い答えを選ぶ形に切り替わります。</li>
-<li>入力した質問は、答えを作るために AI のサービス（Anthropic の Claude）へ送られます。このデモの側では、質問と答えを記録に残していません（使った回数だけを数えています）。個人情報は入力しないでください。</li>
-</ul>
-</div>
+<ul class="about">
+<li>会社も市も金額も、すべて架空です。答えがいつも正しいとは限りません</li>
+<li>文字の質問は、答えを作るために AI のサービス（Anthropic の Claude）へ送ります。個人情報は書かないでください</li>
+<li>質問の文は残しません。残すのは、使われた回数、話題、資料になかったことの短い要約だけです</li>
+<li>相談フォームの内容は、画面に見せるだけです。だれにも届けず、保存もしません</li>
+<li>AI には、1日の回数と1か月の金額の上限があります。上限になると、近い質問を出す形に変わります</li>
+</ul></div></section>
+<section data-p="ryokin" hidden><div class="w"><h1 style="margin-top:32px">料金の目安</h1><p>税込、工事費込みです。家の状態で変わるので、正式な金額は現地を見てからお出しします。</p><table><tr><td>トイレの交換</td><td class="n">15万円から</td></tr><tr><td>お風呂</td><td class="n">80万円から</td></tr><tr><td>キッチンの交換</td><td class="n">70万円から</td></tr><tr><td>壁紙の張り替え（6畳）</td><td class="n">5万円から</td></tr><tr><td>外壁の塗装（30坪）</td><td class="n">90万円から</td></tr><tr><td>小さな修理</td><td class="n">8,000円から</td></tr></table><h2>お支払い</h2><p>契約のときに3割、引き渡しのあとに7割です。銀行振込か現金でお願いしています。30万円以上の工事は、審査のうえでリフォームローンを使えます。</p></div></section>
+<section data-p="saiyo" hidden><div class="w"><h1 style="margin-top:32px">現場スタッフを2名募集しています</h1><p>リフォーム工事の作業と片付けの仕事です。未経験でも応募できます。</p><table><tr><th>月給</th><td>22万円〜30万円、賞与は年2回</td></tr><tr><th>勤務時間</th><td>8時〜17時（休憩1時間）</td></tr><tr><th>休み</th><td>日曜・祝日、第2・第4土曜。年間105日</td></tr><tr><th>必要な免許</th><td>普通自動車</td></tr></table></div></section>
+<section data-p="mail" hidden><div class="w"><h1 style="margin-top:32px">届いた相談</h1><p id="mailLead">チャットの「担当者に相談する」から送ると、会社に届く知らせがここに出ます。下は見本です。このデモでは、実際のメールは送りません。</p><p><b id="mailSub"></b></p><div class="mail" id="mailBody"></div></div></section>
+<section data-p="report" hidden><div class="w"><h1 style="margin-top:32px" id="repTitle"></h1><p>毎月、会社に渡す報告の見本です。数字は架空です。</p><div class="big" id="big"></div><h2>聞かれた話題</h2><div class="bars" id="bars"></div><h2>資料になかった質問</h2><p>質問の文そのものは残していません。足りなかった情報だけを短く残します。答えを足すと、次からはチャットで答えられます。</p><div id="gaps"></div></div></section>
 </main>
-<footer>YU Lab のデモです。掲載している自治体名・制度名・金額・日付はすべて架空で、実在の事務局のデータは使っていません。</footer>
-<script src="w.js" data-id="demo" async></script>
+<footer><div class="w">YU Lab のデモです。会社名、市の名前、料金、数字はすべて架空です。</div></footer>
+<script>
+{
+const $=(q)=>document.querySelector(q),$$=(q)=>[...document.querySelectorAll(q)],el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
+$('#mailSub').textContent='【サイトのチャット】見積もりの相談（受付番号 見本）';
+$('#mailBody').textContent='サイトのチャットから相談が届きました。\n\nご用件：見積もりの相談\nお名前：見本 花子\n連絡先：hanako@example.com\n見ていたページ：/ryokin\n\n■ ご相談の内容\nトイレと床を一緒に替えたいです。土曜に見に来てもらえますか。\n\n■ 直前の会話\nお客さま：トイレ交換はいくら？\nチャット：トイレの交換は、便器と工事を合わせて15万円からです。床や壁紙も一緒に張り替える場合は20万円からが目安です。\nお客さま：見積もりは無料？\nチャット：見積もりと現地の確認は無料です。見積もりのあとに断っても、費用はかかりません。';
+// 月の報告の見本（架空の数字）
+const big=[["開かれた回数",126],["決まった答え",113],["AI の答え",84],["担当者を案内",14],["届いた相談",10]],bars=[["料金",86],["見積もり",36],["工事の期間",29],["採用",26],["対応エリア",9]],gaps=['畳の表替えの料金','屋根だけの塗装の料金','車いすで入れるお風呂の例','アパートの大家からの依頼'];
+$('#repTitle').textContent='11月は、チャットから10件の相談が届きました';
+$('#big').replaceChildren(...big.map(([k,v])=>{const d=el('div',k);d.prepend(el('b',v));return d}));
+$('#bars').replaceChildren(...bars.map(([k,v])=>{const d=el('div'),i=el('i');i.style.width=v/bars[0][1]*100+'%';d.append(el('span',k),i,el('span',v+'件'));return d}));
+const u=el('ul');u.append(...gaps.map((x)=>el('li',x)));$('#gaps').replaceChildren(u);
+function view(v){
+ $$('[data-p]').forEach((s)=>s.hidden=s.dataset.p!==v);$$('[data-v]').forEach((b)=>b.setAttribute('aria-pressed',b.dataset.v===v));
+ $('#shop').hidden=v==='mail'||v==='report';scrollTo(0,0);
+ if(v!=='mail'&&v!=='report'){const p=v==='top'?'/':'/'+v;window.QAChatInit.path=p;window.QAChat?.setPath(p)}
+}
+window.QAChatInit={path:'/',onInquiry(j){if(!j.preview)return;$('#mailLead').textContent='いま送った相談は、会社にこの形で届きます。このデモでは、だれにも送らず、保存もしていません。';$('#mailSub').textContent=j.preview.subject;$('#mailBody').textContent=j.preview.text}};
+$$('[data-v]').forEach((b)=>b.onclick=()=>view(b.dataset.v));
+view('top');
+}
+</script>
+<script src="w.js" data-id="reform" async></script>
 </body>
 </html>

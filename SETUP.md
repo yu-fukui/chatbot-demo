@@ -1,3 +1,5 @@
+（この手順は、補助金の窓口の見本のものです）
+
 # 新しい Supabase プロジェクトにつなぐ手順
 
 デモの答える仕組み・管理者ページは、Supabase のプロジェクト1つを使う。いまはまだどのプロジェクトにもつないでいない（ページの中は `__PROJECT_REF__` のまま）。つなぐ前は、小窓は FAQ だけで答え、管理者ページは「準備中」と出る。
@@ -40,6 +42,6 @@ Publishable key はブラウザに出してよい鍵。service_role の鍵や AP
 
 ## 6. 確かめる
 
-- https://yu-fukui.github.io/chatbot-demo/ で質問して、AI が答えるか
+- https://yu-fukui.github.io/chatbot-demo/hojokin/ で質問して、AI が答えるか
 - https://yu-fukui.github.io/chatbot-demo/admin/ に 3 のアドレスでログインして、資料を上げて反映できるか
 - 管理者ページで最初に上げるまでは、ボットはリポジトリの `bots/demo.*.txt` と `bots/demo.json` の FAQ で答える
